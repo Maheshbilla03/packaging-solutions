@@ -1,0 +1,163 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:#000;
+    overflow:hidden;
+    color:#fff;
+}
+
+.error-page{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+    padding:20px;
+}
+
+/* Background Glow */
+
+.error-page::before{
+    content:"";
+    position:absolute;
+    width:600px;
+    height:600px;
+    background:#facc15;
+    border-radius:50%;
+    filter:blur(220px);
+    opacity:.15;
+    animation:pulse 4s infinite;
+}
+
+@keyframes pulse{
+    50%{
+        transform:scale(1.2);
+    }
+}
+
+/* Content */
+
+.error-content{
+    max-width:700px;
+    z-index:10;
+}
+
+.tag{
+    display:inline-block;
+    padding:10px 25px;
+    border:1px solid #facc15;
+    border-radius:30px;
+    color:#facc15;
+    margin-bottom:25px;
+}
+
+.error-content h1{
+    font-size:180px;
+    line-height:1;
+    color:#facc15;
+    text-shadow:0 0 30px rgba(250,204,21,.5);
+}
+
+.error-content h2{
+    font-size:45px;
+    margin-bottom:20px;
+}
+
+.error-content p{
+    color:#ccc;
+    line-height:1.8;
+    margin-bottom:35px;
+}
+
+/* Buttons */
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.home-btn,
+.back-btn{
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    text-decoration:none;
+    font-size:16px;
+    font-weight:600;
+    transition:.4s;
+}
+
+.home-btn{
+    background:#facc15;
+    color:#000;
+}
+
+.back-btn{
+    background:#111;
+    color:#fff;
+    border:1px solid #333;
+}
+
+.home-btn:hover,
+.back-btn:hover{
+    transform:translateY(-5px);
+}
+
+/* Floating Shapes */
+
+.floating-box{
+    position:absolute;
+    border:2px solid rgba(250,204,21,.3);
+    animation:float 6s infinite ease-in-out;
+}
+
+.box1{
+    width:120px;
+    height:120px;
+    top:15%;
+    left:10%;
+}
+
+.box2{
+    width:80px;
+    height:80px;
+    bottom:15%;
+    left:20%;
+}
+
+.box3{
+    width:150px;
+    height:150px;
+    right:10%;
+    top:25%;
+}
+
+@keyframes float{
+    50%{
+        transform:translateY(-30px) rotate(180deg);
+    }
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .error-content h1{
+        font-size:120px;
+    }
+
+    .error-content h2{
+        font-size:30px;
+    }
+
+}
